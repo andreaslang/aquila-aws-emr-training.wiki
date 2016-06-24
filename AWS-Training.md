@@ -41,11 +41,11 @@ In this part we want to load a csv file into spark and work with it. You should 
 
 1. Read raw apache log CSV file make sure the first cell contains:
 
-```scala
-%dep
-z.reset()
-z.load("com.databricks:spark-csv_2.10:1.4.0")
-```
+    ```scala
+    %dep
+    z.reset()
+    z.load("com.databricks:spark-csv_2.10:1.4.0")
+    ```
 
 2. The second cell should contain something like this:
 
@@ -75,35 +75,35 @@ Here we get you familiar how to run spark commands from within R on an AWS EMR c
 2. In General Cluster Settings change the custom bootstrap action to have your username and password as optional arguments
 3. Log into the master node using putty
 4. Run the following commands (insert your username)
-```bash
-hdfs dfs -mkdir /user/<your-username>
-hdfs dfs -chown <your-username> /user/<your-username>
-```
+    ```bash
+    hdfs dfs -mkdir /user/<your-username>
+    hdfs dfs -chown <your-username> /user/<your-username>
+    ```
 5. What did the last two commands do?
 6. Repeat the tasks from the previous exercise using R (see some example code below)
 
-```R
-Sys.setenv(SPARK_HOME="/usr/lib/spark/")
-Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
-.libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
-library(SparkR)
-
-sc <- SparkR::sparkR.init(
-    master = "yarn-client", 
-    sparkPackages=c(
-        "com.databricks:spark-avro_2.10:2.0.1", 
-        "com.databricks:spark-csv_2.10:1.4.0"
-    ),  
-    sparkEnvir=list(spark.executor.memory="5g")
-)
-
-sqlContext <-sparkRSQL.init(sc)
-
-path <-file.path("s3://ai-mls-store/banking.json")
-bankingDF <-read.json(sqlContext, path)
-printSchema(bankingDF)
-
-registerTempTable(bankingDF, "banking")
-banking <- sql(sqlContext, "SELECT * FROM banking")
-head(banking)
-```
+    ```R
+    Sys.setenv(SPARK_HOME="/usr/lib/spark/")
+    Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
+    .libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
+    library(SparkR)
+    
+    sc <- SparkR::sparkR.init(
+        master = "yarn-client", 
+        sparkPackages=c(
+            "com.databricks:spark-avro_2.10:2.0.1", 
+            "com.databricks:spark-csv_2.10:1.4.0"
+        ),  
+        sparkEnvir=list(spark.executor.memory="5g")
+    )
+    
+    sqlContext <-sparkRSQL.init(sc)
+    
+    path <-file.path("s3://ai-mls-store/banking.json")
+    bankingDF <-read.json(sqlContext, path)
+    printSchema(bankingDF)
+    
+    registerTempTable(bankingDF, "banking")
+    banking <- sql(sqlContext, "SELECT * FROM banking")
+    head(banking)
+    ```
