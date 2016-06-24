@@ -37,6 +37,8 @@ Based on the demonstration provided, try to do the following tasks.
 <a name="spark_zeppelin"/>
 ## Spark (Zeppelin)
 
+**Make sure to change first the interpreter settings to use 5G of memory for your executor!**
+
 In this part we want to load a csv file into spark and work with it. You should be able to load a file, run queries on it, save it in a different format and load it again.
 
 1. Read raw apache log CSV file make sure the first cell contains:
