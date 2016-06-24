@@ -1,10 +1,10 @@
 The AWS Training will be split into the following parts:
 
 ##### Table of contents
-[EMR Setup](#emr)
-[Linux and HDFS and Hue](#linux)
-[Spark (Zeppelin)](#spark_zeppelin)
-[SparkR](#sparkr)
+1. [EMR Setup](#emr)
+2. [Linux and HDFS and Hue](#linux)
+3. [Spark (Zeppelin)](#spark_zeppelin)
+4. [SparkR](#sparkr)
 
 <a name="emr"/>
 ## EMR Setup
