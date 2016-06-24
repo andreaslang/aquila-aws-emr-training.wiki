@@ -24,6 +24,8 @@ The AWS Training will be split into the following parts:
 <a name="linux"/>
 ## Linux and HDFS and Hue
 
+Based on the demonstration provided, try to do the following tasks.
+
 1. Create new file hello-world with content “Hello World”
 2. Put it into hadoop at /user/hadoop (hint see the hdfs dfs command)
 3. List the contents of the hadoop folder /user/hadoop
@@ -34,6 +36,8 @@ The AWS Training will be split into the following parts:
 
 <a name="spark_zeppelin"/>
 ## Spark (Zeppelin)
+
+In this part we want to load a csv file into spark and work with it. You should be able to load a file, run queries on it, save it in a different format and load it again.
 
 1. Read raw apache log CSV file make sure the first cell contains:
 
@@ -64,6 +68,8 @@ df.registerTempTable("access")
 
 <a name="sparkr"/>
 ## SparkR
+
+Here we get you familiar how to run spark commands from within R on an AWS EMR cluster.
 
 1. Create cluster using AWS-Training-Cluster as Template (clone)
 2. In General Cluster Settings change the custom bootstrap action to have your username and password as optional arguments
