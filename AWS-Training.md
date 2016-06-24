@@ -88,7 +88,11 @@ Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
 .libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
 library(SparkR)
 
-sc <- SparkR::sparkR.init(master = "yarn-client", sparkPackages=c("com.databricks:spark-avro_2.10:2.0.1", "com.databricks:spark-csv_2.10:1.4.0"), sparkEnvir=list(spark.executor.memory="5g"))
+sc <- SparkR::sparkR.init(
+    master = "yarn-client", 
+    sparkPackages=c("com.databricks:spark-avro_2.10:2.0.1", "com.databricks:spark-csv_2.10:1.4.0"),  
+    sparkEnvir=list(spark.executor.memory="5g")
+)
 
 sqlContext <-sparkRSQL.init(sc)
 
