@@ -24,8 +24,71 @@ The AWS Training will be split into the following parts:
 <a name="linux"/>
 ## Linux and HDFS and Hue
 
+1. Create new file hello-world with content “Hello World”
+2. Put it into hadoop at /user/hadoop (hint see the hdfs dfs command)
+3. List the contents of the hadoop folder /user/hadoop
+4. Show the content of the file locally and within hadoop (hint both use the cat command)
+5. Log into Hue and navigate to the file and open it
+6. Using putty rerun the command to put a file into hadoop - what option do you need to add to make it work (hint: hdfs dfs -help <command> tells you the options)
+7. Upload a file via the Hue web interface to see how you can do the same thing via Hue
+
 <a name="spark_zeppelin"/>
 ## Spark (Zeppelin)
 
+1. Read raw apache log CSV file make sure the first cell contains:
+
+```
+%dep
+z.reset()
+z.load("com.databricks:spark-csv_2.10:1.4.0")
+```
+
+2. The second cell should contain something like this:
+
+```
+val df = sqlContext.read
+    .format("com.databricks.spark.csv")
+    .option("header", "true") // Use first line of all files as header
+    .option("inferSchema", "true") // Automatically infer data types
+    .load("s3://ai-aws-training/csv-raw/apache_access.csv.gz")
+df.printSchema()
+df.cache()
+df.registerTempTable("access")
+```
+
+3. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
+4. Save file as parquet partitioning by environment
+5. Load file from parquet
+6. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
+
+
 <a name="sparkr"/>
 ## SparkR
+
+1. Create cluster using AWS-Training-Cluster as Template (clone)
+2. In General Cluster Settings change the custom bootstrap action to have your username and password as optional arguments
+3. Log into the master node using putty
+4. Run the following commands (insert your username)
+    hdfs dfs -mkdir /user/<your-username>
+    hdfs dfs -chown <your-username> /user/<your-username>
+5. What did the last two commands do?
+6. Repeat the tasks from the previous exercise using R (see some example code below)
+
+```
+Sys.setenv(SPARK_HOME="/usr/lib/spark/")
+Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
+.libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
+library(SparkR)
+
+sc <- SparkR::sparkR.init(master = "yarn-client", sparkPackages=c("com.databricks:spark-avro_2.10:2.0.1", "com.databricks:spark-csv_2.10:1.4.0"), sparkEnvir=list(spark.executor.memory="5g"))
+
+sqlContext <-sparkRSQL.init(sc)
+
+path <-file.path("s3://ai-mls-store/banking.json")
+bankingDF <-read.json(sqlContext, path)
+printSchema(bankingDF)
+
+registerTempTable(bankingDF, "banking")
+banking <- sql(sqlContext, "SELECT * FROM banking")
+head(banking)
+```
