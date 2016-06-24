@@ -49,16 +49,16 @@ z.load("com.databricks:spark-csv_2.10:1.4.0")
 
 2. The second cell should contain something like this:
 
-```scala
-val df = sqlContext.read
-    .format("com.databricks.spark.csv")
-    .option("header", "true") // Use first line of all files as header
-    .option("inferSchema", "true") // Automatically infer data types
-    .load("s3://ai-aws-training/csv-raw/apache_access.csv.gz")
-df.printSchema()
-df.cache()
-df.registerTempTable("access")
-```
+    ```scala
+    val df = sqlContext.read
+        .format("com.databricks.spark.csv")
+        .option("header", "true") // Use first line of all files as header
+        .option("inferSchema", "true") // Automatically infer data types
+        .load("s3://ai-aws-training/csv-raw/apache_access.csv.gz")
+    df.printSchema()
+    df.cache()
+    df.registerTempTable("access")
+    ```
 
 3. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
 4. Save file as parquet partitioning by environment
