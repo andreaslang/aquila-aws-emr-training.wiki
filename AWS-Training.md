@@ -90,7 +90,10 @@ library(SparkR)
 
 sc <- SparkR::sparkR.init(
     master = "yarn-client", 
-    sparkPackages=c("com.databricks:spark-avro_2.10:2.0.1", "com.databricks:spark-csv_2.10:1.4.0"),  
+    sparkPackages=c(
+        "com.databricks:spark-avro_2.10:2.0.1", 
+        "com.databricks:spark-csv_2.10:1.4.0"
+    ),  
     sparkEnvir=list(spark.executor.memory="5g")
 )
 
