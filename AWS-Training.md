@@ -37,7 +37,7 @@ The AWS Training will be split into the following parts:
 
 1. Read raw apache log CSV file make sure the first cell contains:
 
-```
+```scala
 %dep
 z.reset()
 z.load("com.databricks:spark-csv_2.10:1.4.0")
@@ -45,7 +45,7 @@ z.load("com.databricks:spark-csv_2.10:1.4.0")
 
 2. The second cell should contain something like this:
 
-```
+```scala
 val df = sqlContext.read
     .format("com.databricks.spark.csv")
     .option("header", "true") // Use first line of all files as header
@@ -69,12 +69,14 @@ df.registerTempTable("access")
 2. In General Cluster Settings change the custom bootstrap action to have your username and password as optional arguments
 3. Log into the master node using putty
 4. Run the following commands (insert your username)
-    hdfs dfs -mkdir /user/<your-username>
-    hdfs dfs -chown <your-username> /user/<your-username>
+```bash
+hdfs dfs -mkdir /user/<your-username>
+hdfs dfs -chown <your-username> /user/<your-username>
+```
 5. What did the last two commands do?
 6. Repeat the tasks from the previous exercise using R (see some example code below)
 
-```
+```R
 Sys.setenv(SPARK_HOME="/usr/lib/spark/")
 Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
 .libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
