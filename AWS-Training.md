@@ -41,7 +41,7 @@ Based on the demonstration provided, try to do the following tasks.
 
 In this part we want to load a csv file into spark and work with it. You should be able to load a file, run queries on it, save it in a different format and load it again.
 
-1. Read raw apache log CSV file.
+1. Read apache log CSV file *s3://ai-aws-training/examples/web_logs.csv*
 2. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
 3. Save file as parquet partitioning by environment
 4. Load file from parquet
