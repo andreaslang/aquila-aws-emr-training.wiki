@@ -37,35 +37,15 @@ Based on the demonstration provided, try to do the following tasks.
 <a name="spark_zeppelin"/>
 ## Spark (Zeppelin)
 
-**Make sure to change first the interpreter settings to use 5G of memory for your executor!**
+**Make sure to change first the interpreter settings to use 5G of memory for your executor! Also make sure that you load the CSV dependencies FIRST! If you forget fo to the Interpreter settings and restart the Spark interpreter.**
 
 In this part we want to load a csv file into spark and work with it. You should be able to load a file, run queries on it, save it in a different format and load it again.
 
-1. Read raw apache log CSV file make sure the first cell contains:
-
-    ```scala
-    %dep
-    z.reset()
-    z.load("com.databricks:spark-csv_2.10:1.4.0")
-    ```
-
-2. The second cell should contain something like this:
-
-    ```scala
-    val df = sqlContext.read
-        .format("com.databricks.spark.csv")
-        .option("header", "true") // Use first line of all files as header
-        .option("inferSchema", "true") // Automatically infer data types
-        .load("s3://ai-aws-training/csv-raw/apache_access.csv.gz")
-    df.printSchema()
-    df.cache()
-    df.registerTempTable("access")
-    ```
-
-3. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
-4. Save file as parquet partitioning by environment
-5. Load file from parquet
-6. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
+1. Read raw apache log CSV file.
+2. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
+3. Save file as parquet partitioning by environment
+4. Load file from parquet
+5. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
 
 
 <a name="sparkr"/>
@@ -84,30 +64,4 @@ Here we get you familiar how to run spark commands from within R on an AWS EMR c
     ```
 
 5. What did the last two commands do?
-6. Repeat the tasks from the previous exercise using R (see some example code below)
-
-    ```R
-    Sys.setenv(SPARK_HOME="/usr/lib/spark/")
-    Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
-    .libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
-    library(SparkR)
-    
-    sc <- SparkR::sparkR.init(
-        master = "yarn-client", 
-        sparkPackages=c(
-            "com.databricks:spark-avro_2.10:2.0.1", 
-            "com.databricks:spark-csv_2.10:1.4.0"
-        ),  
-        sparkEnvir=list(spark.executor.memory="5g")
-    )
-    
-    sqlContext <-sparkRSQL.init(sc)
-    
-    path <-file.path("s3://ai-mls-store/banking.json")
-    bankingDF <-read.json(sqlContext, path)
-    printSchema(bankingDF)
-    
-    registerTempTable(bankingDF, "banking")
-    banking <- sql(sqlContext, "SELECT * FROM banking")
-    head(banking)
-    ```
+6. Repeat the tasks from the previous exercise using R.
