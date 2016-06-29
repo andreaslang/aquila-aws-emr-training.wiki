@@ -2,6 +2,10 @@
 2. [HDFS Commands](#hdfs)
 3. [Spark Snippets](#spark)
 4. [SparkR in RStudio](#sparkr)
+5. [Hive](#hive)
+6. [Batting Zeppelin](#bzep)
+7. [Batting SparkR](#br)
+7. [Hive Partitioning](#hpar)
 
 <a name="linux"/>
 # Linux Commands
@@ -123,4 +127,350 @@ printSchema(bankingDF)
 registerTempTable(bankingDF, "banking")
 banking <- sql(sqlContext, "SELECT * FROM banking")
 head(banking)
+```
+
+<a name="hive"/>
+# Hive
+
+* create folder <your name>
+* create folder <your name>/avgruns
+* create folder <your name>/partition
+* create folder <your name>/spark-avg
+
+## Reading data
+**UPLOAD THE BATTING DATA FILES TO YOUR CLUSTER**
+
+```sql
+drop table batting;
+create external table if not exists batting
+(
+playerid string,	
+yearid int,	
+stint int,	
+teamid string,	
+lgid string,	
+games int,	
+g_batting int,	
+at_bats int,	
+runs int,	
+hits int,	
+doubles int,	
+triples int,	
+home_runs int,	
+runs_batted_in int,	
+stolen_bases int,	
+caught_stealing int,	
+bases_on_balls int,	
+strikeouts int,	
+intentional_bases_on_balls int,	
+hit_by_pitch int,	
+sacrifice_hits int,	
+sacrifice_files int,	
+ground_into_double_plays int,	
+g_old int
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n'
+LOCATION 's3://ai-aws-training/examples/batting/'
+tblproperties("skip.header.line.count"="1");
+```
+
+**UPLOAD THE MASTER DATA FILES TO YOUR CLUSTER**
+
+```sql
+drop table master;
+create external table if not exists master
+(
+lahmanid int,	
+playerid string,	
+managerid string,	
+hofid string,	
+birthyear int,	
+birthmonth int,	
+birthday int,	
+birthcountry string,	
+birthstate string,	
+birthcity string,	
+deathyear int,	
+deathmonth int,	
+deathday int,	
+deathcountry string,	
+deathstate string,	
+deathcity string,	
+namefirst string,	
+namelast string,	
+namenote string,	
+namegiven string,	
+namenick string,	
+weight int,	
+height int,	
+bats string,	
+throws string,	
+debut string,	
+finalgame string,	
+college string,	
+lahman40id string,	
+lahman45id string,	
+retroid string,	
+holtzid string,	
+bbrefid string
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n'
+LOCATION 's3://ai-aws-training/examples/master/'
+tblproperties("skip.header.line.count"="1");
+```
+
+**LOOKING AT OUR DATA WITHOUT SAVING THE RESULTS IN HDFS OR S3, SEE OUR DATA**
+
+```sql
+select * from batting limit 1000; 
+```
+
+**COUNT HOW MANY RECORDS WE HAVE IN BATTING**
+
+```sql
+select count(*) as recs from batting; 
+```
+
+**HIGHEST RUNS FOR EACH YEAR**
+
+```sql
+select yearid, max(runs) as runs from batting group by yearid;
+```
+
+**FIGURE OUT WHICH PLAYER WAS MAKING THOSE RUNS AND WRITING TO TEMPORARY HDFS TABLE**
+
+```sql
+create table max_runs as
+select yearid, max(runs) as runs from batting group by yearid;
+
+select a.yearid, a.playerid, a.runs from batting a  
+inner join max_runs b  
+on a.yearid = b.yearid and a.runs = b.runs;
+```
+
+or
+
+```sql
+select a.yearid, a.playerid, a.runs from batting a  
+join (select yearid, max(runs) as runs from batting group by yearid ) b  
+on (a.yearid = b.yearid and a.runs = b.runs);
+```
+
+**AVG RUNS BY PLAYER AND WRITING TO S3 BUCKET**
+
+```sql
+create external table if not exists avgruns
+(
+yearid int,	
+avg_runs int,	
+tot_hits int
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n'
+LOCATION 's3://ai-aws-training/arnold/avgruns/';
+
+insert overwrite table avgruns
+select yearid, avg(runs) as runs, sum(hits) as hitd from batting group by yearid;
+```
+
+<a name="bzep"/>
+# Batting data in zeppelin
+
+```scala
+%dep
+z.reset()
+z.load("com.databricks:spark-csv_2.10:1.4.0")
+```
+
+```scala
+val df = sqlContext.read
+    .format("com.databricks.spark.csv")
+    .option("header", "true") // Use first line of all files as header
+    .option("inferSchema", "true") // Automatically infer data types
+    .load("s3://ai-aws-training/examples/batting/Batting2.csv")
+    .cache()
+
+// print schema of data
+df.printSchema()
+
+// ####PRINT FIRST FIVE LINES OF DATA - SPARK#####
+df.show(5)
+
+// ####REGISTER FILE AS A TEMP TABLE READY FOR SQL CODING#####
+df.registerTempTable("batting")
+```
+
+**PRINT FIRST FIVE LINES OF DATA - SQL**
+
+```sql
+%sql
+select * from batting limit 10
+```
+**COUNT NUMBER OF RECORDS - SQL**
+
+```sql
+%sql
+select count(*) as recs from batting
+```
+
+**WRITE DATA BACK TO S3 BUCKET**
+
+```scala
+df2=sqlContext.sql("select yearid, max(runs) as runs from batting group by yearid")
+
+df2.write
+    .format("com.databricks.spark.csv")
+    .option("header", "true")
+    .save("s3://ai-aws-training/arnold/spark-avg/avgruns.csv")
+
+```
+
+<a name="br"/>
+# Batting data in SparkR
+
+```R
+Sys.setenv(SPARK_HOME="/usr/lib/spark/")
+Sys.setenv(JAVA_HOME="/usr/lib/jvm/jre/")
+.libPaths(c(file.path(Sys.getenv("SPARK_HOME"),"R","lib"),.libPaths()))
+library(SparkR)
+
+sc <- SparkR::sparkR.init(master = "yarn-client", sparkPackages=c("com.databricks:spark-avro_2.10:2.0.1", "com.databricks:spark-csv_2.10:1.4.0")) 
+
+sqlContext <-sparkRSQL.init(sc)
+
+path <-file.path("s3://ai-aws-training/examples/batting/Batting2.csv")
+battingDF <- read.df(sqlContext, path, source = "com.databricks.spark.csv", inferSchema = "true", header="true")
+printSchema(surviveDF)
+
+registerTempTable(battingDF, "batting")
+batting <- sql(sqlContext, "SELECT * FROM batting limit 10000")
+head(batting)
+
+View(batting)
+
+somestats <- collect(describe(batting))
+
+View(somestats)
+
+somestats2 <- describe(batting,"hits","runs")
+
+View(somestats2)
+
+maxcolumns <- collect(select(batting, max(batting$runs), stddev(batting$hits)))
+
+View(maxcolumns)
+
+sampledata1 <- sql(sqlContext, "SELECT hits FROM batting WHERE games > 100")
+View(sampledata1)
+
+groupeddata <- head(summarize(groupBy(batting, batting$yearid), sumx = sum(batting$hits)))
+
+```
+
+<a name="hpar"/>
+#PARTITIONING DATA IN HIVE
+
+```sql
+set hive.exec.dynamic.partition=true;
+set hive.exec.dynamic.partition.mode=nonstrict;
+
+drop table if exists batting_part;
+create external table if not exists batting_part
+(
+playerid string,	
+yearid int,	
+stint int,	
+teamid string,	
+lgid string,	
+games int,	
+g_batting int,	
+at_bats int,	
+runs int,	
+hits int,	
+doubles int,	
+triples int,	
+home_runs int,	
+runs_batted_in int,	
+stolen_bases int,	
+caught_stealing int,	
+bases_on_balls int,	
+strikeouts int,	
+intentional_bases_on_balls int,	
+hit_by_pitch int,	
+sacrifice_hits int,	
+sacrifice_files int,	
+ground_into_double_plays int,	
+g_old int
+)
+partitioned by (tstamp_year int)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n'
+LOCATION 's3://ai-aws-training/arnold/partition/';
+
+insert overwrite table batting_part partition (tstamp_year)
+select
+playerid,	
+yearid,	
+stint,	
+teamid,	
+lgid,	
+games,	
+g_batting,	
+at_bats,	
+runs,	
+hits,	
+doubles,	
+triples,	
+home_runs,	
+runs_batted_in,	
+stolen_bases,	
+caught_stealing,	
+bases_on_balls,	
+strikeouts,	
+intentional_bases_on_balls,	
+hit_by_pitch,	
+sacrifice_hits,	
+sacrifice_files,	
+ground_into_double_plays,	
+g_old,
+yearid as tstamp_year
+from batting;
+
+msck repair table batting_part;
+
+######LOAD JUST 1931 DATA##########
+
+set hive.exec.dynamic.partition=true;
+set hive.exec.dynamic.partition.mode=nonstrict;
+
+drop table if exists batting_1931;
+create external table if not exists batting_1931
+(
+playerid string,	
+yearid int,	
+stint int,	
+teamid string,	
+lgid string,	
+games int,	
+g_batting int,	
+at_bats int,	
+runs int,	
+hits int,	
+doubles int,	
+triples int,	
+home_runs int,	
+runs_batted_in int,	
+stolen_bases int,	
+caught_stealing int,	
+bases_on_balls int,	
+strikeouts int,	
+intentional_bases_on_balls int,	
+hit_by_pitch int,	
+sacrifice_hits int,	
+sacrifice_files int,	
+ground_into_double_plays int,	
+g_old int
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n'
+LOCATION 's3://ai-aws-training/arnold/partition/tstamp_year=1931';
+
+msck repair table batting_1931;
 ```
