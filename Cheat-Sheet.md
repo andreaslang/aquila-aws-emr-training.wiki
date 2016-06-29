@@ -71,9 +71,24 @@ df.write.json("s3://bucket/path/file.json")
 
 ```scala
 df.write
+//    .partitionBy("column1", "column2")
     .format("com.databricks.spark.csv")
     .option("header", "true")
     .save("s3://bucket/path/file.csv")
+```
+
+## Spark filtering and grouping
+
+All the methods on a dataframe return again a dataframe and you are adding more and more transfomations.
+To see more methods available on a dataframe see [DataFrame](http://spark.apache.org/docs/latest/api/scala/#org.apache.spark.sql.DataFrame).
+
+```
+df
+    .filter(df("name") !== "-")
+    .groupBy("name")
+    .avg(value) // other aggregations possible
+    .sort($"avg(value)".desc)
+    .show(5)
 ```
 
 <a name="sparkr"/>
