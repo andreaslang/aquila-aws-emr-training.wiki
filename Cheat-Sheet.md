@@ -82,7 +82,7 @@ df.write
 All the methods on a dataframe return again a dataframe and you are adding more and more transfomations.
 To see more methods available on a dataframe see [DataFrame](http://spark.apache.org/docs/latest/api/scala/#org.apache.spark.sql.DataFrame).
 
-```
+```scala
 df
     .filter(df("name") !== "-")
     .groupBy("name")
