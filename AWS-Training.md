@@ -46,6 +46,7 @@ In this part we want to load a csv file into spark and work with it. You should 
 3. Save file as parquet **into HDFS (not s3 this time)** partitioning by environment. Hint: to save to hdfs you just enter a normal unix path */path/to/my/file.parquet*.
 4. Load file from parquet
 5. List top 5 users regarding request count using spark scala and spark sql within the “dev” environment
+6. Save your result to s3 using csv (hint assign either your sql query to a data frame or use the result of your scala code which is a dataframe)
 6. Check what other formats are natively supported. (Hint: Reading and writing after dataFrame.read/write is done using the DataFrameReader/Writer object. Check the scala doc)
 
 
