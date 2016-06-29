@@ -84,7 +84,7 @@ To see more methods available on a dataframe see [DataFrame](http://spark.apache
 
 ```scala
 df
-    .filter(df("name") !== "-")
+    .filter("name != 'test'")
     .groupBy("name")
     .avg(value) // other aggregations possible
     .sort($"avg(value)".desc)
