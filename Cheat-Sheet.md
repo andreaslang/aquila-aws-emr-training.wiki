@@ -1,7 +1,7 @@
 1. [Linux Commands](#linux)
 2. [HDFS Commands](#hdfs)
 3. [Spark Snippets](#spark)
-4. [SparkR in RStudio](#rspark)
+4. [SparkR in RStudio](#sparkr)
 
 <a name="linux"/>
 # Linux Commands
