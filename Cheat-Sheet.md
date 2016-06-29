@@ -1,6 +1,7 @@
 1. [Linux Commands](#linux)
-1. [HDFS Commands](#hdfs)
-1. [Spark Snippets](#spark)
+2. [HDFS Commands](#hdfs)
+3. [Spark Snippets](#spark)
+4. [SparkR in RStudio](#rspark)
 
 <a name="linux"/>
 # Linux Commands
@@ -75,6 +76,7 @@ df.write
     .save("s3://bucket/path/file.csv")
 ```
 
+<a name="sparkr"/>
 # SparkR in RStudio
 
 You need to be aware, this code will only work if RStudio is installed on a cluster node (usually the master node).
