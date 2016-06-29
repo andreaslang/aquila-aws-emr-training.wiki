@@ -69,9 +69,12 @@ df.write.json("s3://bucket/path/file.json")
 
 ## Writing CSV
 
+Partitioning by columns and by files (repartition) are commented out.
+
 ```scala
 df.write
 //    .partitionBy("column1", "column2")
+//    .repartition(1)
     .format("com.databricks.spark.csv")
     .option("header", "true")
     .save("s3://bucket/path/file.csv")
