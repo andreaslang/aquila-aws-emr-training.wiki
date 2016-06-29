@@ -34,7 +34,7 @@
 
 JSON like parquet is supported natively in Spark.
 
-```
+```scala
 val jsonDF = sqlContext.read.json("s3://bucket/path/file.json")
 ```
 
@@ -63,13 +63,13 @@ df.registerTempTable("access")
 
 Any other natively supported format works the same.
 
-```
+```scala
 df.write.json("s3://bucket/path/file.json")
 ```
 
 ## Writing CSV
 
-```
+```scala
 df.write
     .format("com.databricks.spark.csv")
     .option("header", "true")
