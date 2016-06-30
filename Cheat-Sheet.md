@@ -315,7 +315,7 @@ select count(*) as recs from batting
 **WRITE DATA BACK TO S3 BUCKET**
 
 ```scala
-df2=sqlContext.sql("select yearid, max(runs) as runs from batting group by yearid")
+val df2 = sqlContext.sql("select yearid, max(runs) as runs from batting group by yearid")
 
 df2.write
     .format("com.databricks.spark.csv")
