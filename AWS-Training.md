@@ -10,6 +10,7 @@ The AWS Training will be split into the following parts:
 ## EMR Setup
 
 1. https://account.activedirectory.windowsazure.com/applications/default.aspx
+3. Click on the AWS application link
 2. In AWS go to Services > EMR and click on 'Create Cluster'
 3. Click on 'Advanced Options'
 4. There is nothing to change in the first section just click 'Next'
