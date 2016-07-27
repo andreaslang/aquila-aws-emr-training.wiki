@@ -339,7 +339,7 @@ sqlContext <-sparkRSQL.init(sc)
 
 path <-file.path("s3://ai-aws-training/examples/batting/Batting2.csv")
 battingDF <- read.df(sqlContext, path, source = "com.databricks.spark.csv", inferSchema = "true", header="true")
-printSchema(surviveDF)
+printSchema(battingDF)
 
 registerTempTable(battingDF, "batting")
 batting <- sql(sqlContext, "SELECT * FROM batting limit 10000")
