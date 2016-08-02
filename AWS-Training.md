@@ -20,7 +20,7 @@ The AWS Training will be split into the following parts:
 7. Set Cluster name to <yourname>Cluster
 8. Turn logging and termination protection off and click 'Next'
 9. Select AWSTraining Key Pair and create cluster
-10. When your cluster is up, follow the instruction  provided in the 'SSH and Enable Web Connection' instructions link. **If you are a Windows user this will include setting up putty, make sure to save your putty session settings before opening the connection.** For Mac and Linux users you will just need to make sure that the key file is in the right place. **There is a blocked link in the default instructions - please use: [FoxyProcy](https://chrome.google.com/webstore/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp?hl=en)**
+10. When your cluster is up, follow the instruction  provided in the 'SSH and Enable Web Connection' instructions link. **If you are a Windows user this will include setting up putty, make sure to save your putty session settings before opening the connection.** For Mac and Linux users you will just need to make sure that the key file is in the right place. **There is a blocked link in the default instructions - please use: [FoxyProxy](https://chrome.google.com/webstore/detail/foxyproxy-standard/gcknhkkoolaabfmlnjonogaaifnjlfnp?hl=en)**
 
 
 <a name="linux"/>
