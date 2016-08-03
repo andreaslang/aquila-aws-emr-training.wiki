@@ -391,6 +391,15 @@ groupeddata <- head(summarize(groupBy(batting, batting$yearid), sumx = sum(batti
 ```sql
 set hive.exec.dynamic.partition=true;
 set hive.exec.dynamic.partition.mode=nonstrict;
+set hive.exec.max.dynamic.partitions=100000000;
+set hive.exec.max.dynamic.partitions.pernode=100000000;
+set hive.exec.max.created.files = 100000000;
+set mapreduce.map.failures.maxpercent = 5;
+set mapreduce.reduce.failures.maxpercent = 5;
+set mapred.skip.mode.enabled=true;
+set mapred.skip.map.max.skip.records=9223372036854775807;
+set mapred.skip.map.max.skip.groups=9223372036854775807;
+set mapred.skip.attempts.to.start.skipping=2;
 
 drop table if exists batting_part;
 create external table if not exists batting_part
