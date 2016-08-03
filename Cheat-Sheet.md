@@ -275,6 +275,7 @@ select yearid, avg(runs) as runs, sum(hits) as hitd from batting group by yearid
 <a name="bzep"/>
 # Batting data in zeppelin
 
+## Spark 1.x
 ```scala
 %dep
 z.reset()
@@ -287,6 +288,24 @@ val df = sqlContext.read
     .option("header", "true") // Use first line of all files as header
     .option("inferSchema", "true") // Automatically infer data types
     .load("s3://ai-aws-training/examples/batting/Batting2.csv")
+    .cache()
+
+// print schema of data
+df.printSchema()
+
+// ####PRINT FIRST FIVE LINES OF DATA - SPARK#####
+df.show(5)
+
+// ####REGISTER FILE AS A TEMP TABLE READY FOR SQL CODING#####
+df.registerTempTable("batting")
+```
+
+## Spark 2.x
+```scala
+val df = sqlContext.read
+    .option("header", "true") // Use first line of all files as header
+    .option("inferSchema", "true") // Automatically infer data types
+    .csv("s3://ai-aws-training/examples/batting/Batting2.csv")
     .cache()
 
 // print schema of data
