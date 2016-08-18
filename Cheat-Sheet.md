@@ -315,7 +315,7 @@ df.printSchema()
 df.show(5)
 
 // ####REGISTER FILE AS A TEMP TABLE READY FOR SQL CODING#####
-df.registerTempTable("batting")
+df.createOrReplaceTempView("batting")
 ```
 
 **PRINT FIRST FIVE LINES OF DATA - SQL**
