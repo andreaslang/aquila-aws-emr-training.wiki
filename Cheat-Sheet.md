@@ -137,6 +137,13 @@ head(banking)
 * create folder <your name>/partition
 * create folder <your name>/spark-avg
 
+## More recent versions of EMR
+More recent versions of emr use Tez as default engine, this isn't always stable. If you have problems put the following at the start of your hive script:
+
+```sql
+set hive.execution.engine=mr;
+```
+
 ## Reading data
 **UPLOAD THE BATTING DATA FILES TO YOUR CLUSTER**
 
