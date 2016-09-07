@@ -4,4 +4,6 @@
 
 [Spark mllib Guide](http://spark.apache.org/docs/latest/mllib-guide.html)
 
+[Hive Language Manual](https://cwiki.apache.org/confluence/display/Hive/LanguageManual)
+
 [Hive Functions](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+UDF)
