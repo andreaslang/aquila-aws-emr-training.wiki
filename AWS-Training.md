@@ -39,7 +39,7 @@ Based on the demonstration provided, try to do the following tasks.
 <a name="spark_zeppelin"/>
 ## Spark (Zeppelin)
 
-**Make sure to change first the interpreter settings to use 5G of memory for your executor! Also make sure that you load the CSV dependencies FIRST! If you forget fo to the Interpreter settings and restart the Spark interpreter.**
+**Make sure to change first the interpreter settings to use 4G of memory for your executor! Also make sure that you load the CSV dependencies FIRST! If you forget fo to the Interpreter settings and restart the Spark interpreter.**
 
 You can also add a property spark.executor.instances with value 8 - this is to tune the number of executors and it very much depends on the cluster you have available.
 
