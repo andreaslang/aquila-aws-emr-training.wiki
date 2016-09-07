@@ -340,6 +340,7 @@ select count(*) as recs from batting
 
 **WRITE DATA BACK TO S3 BUCKET**
 
+## Spark 1.x
 ```scala
 val df2 = sqlContext.sql("select yearid, max(runs) as runs from batting group by yearid")
 
@@ -348,6 +349,15 @@ df2.write
     .option("header", "true")
     .save("s3://ai-aws-training/arnold/spark-avg/avgruns.csv")
 
+```
+
+## Spark 2.x
+```scala
+val df2 = sqlContext.sql("select yearid, max(runs) as runs from batting group by yearid")
+
+df2.write
+    .option("header", "true")
+    .csv("s3://ai-aws-training/arnold/spark-avg/avgruns.csv")
 ```
 
 <a name="br"/>
