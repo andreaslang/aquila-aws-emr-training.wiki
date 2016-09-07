@@ -41,7 +41,7 @@ Based on the demonstration provided, try to do the following tasks.
 
 **Make sure to change first the interpreter settings to use 4G of memory for your executor! Also make sure that you load the CSV dependencies FIRST! If you forget fo to the Interpreter settings and restart the Spark interpreter.**
 
-You can also add a property spark.executor.instances with value 8 - this is to tune the number of executors and it very much depends on the cluster you have available.
+You can also add a property spark.dynamicAllocation.enabled with value true.
 
 In this part we want to load a csv file into spark and work with it. You should be able to load a file, run queries on it, save it in a different format and load it again. For more information on spark go to [Spark Docs](http://spark.apache.org/documentation.html)
 
