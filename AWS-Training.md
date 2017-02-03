@@ -9,7 +9,7 @@ The AWS Training will be split into the following parts:
 <a name="emr"/>
 ## EMR Setup
 
-1. https://account.activedirectory.windowsazure.com/applications/default.aspx
+1. https://account.activedirectory.windowsazure.com/r#/applications
 2. Click on the AWS application link
 3. Make sure you are in the Ireland region (top right)
 3. In AWS go to Services > EMR and click on 'Create Cluster'
