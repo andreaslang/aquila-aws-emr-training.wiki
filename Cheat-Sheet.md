@@ -93,7 +93,7 @@ To see more methods available on a dataframe see [DataFrame](http://spark.apache
 df
     .filter("name != 'test'")
     .groupBy("name")
-    .avg(value) // other aggregations possible
+    .avg("value") // other aggregations possible
     .sort($"avg(value)".desc)
     .show(5)
 ```
