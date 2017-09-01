@@ -118,7 +118,7 @@ sc <- SparkR::sparkR.init(
     sparkEnvir=list(spark.executor.memory="5g")
 )
     
-sqlContext <-sparkRSQL.init(sc)
+sqlContext <-sparkRHive.init(sc)
     
 path <-file.path("s3://ai-mls-store/banking.json")
 bankingDF <-read.json(sqlContext, path)
